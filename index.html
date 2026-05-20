@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyberpunk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>SYSTEM NODE | CYBER INTERFACE v4.2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="cyber-scene"></canvas>
+
+  <div class="noise-overlay"></div>
+  <div class="scanlines"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cyber-cursor" id="cyberCursor">
+    <div class="cursor-inner"></div>
+  </div>
+
+  <div class="system-heartbeat" id="systemHeartbeat">
+    <div class="heartbeat-led"></div>
+    <span class="heartbeat-label">SYS: ACTIVE</span>
+  </div>
+
+  <div class="scroll-indicator" id="scrollIndicator">
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </div>
+
+  <div class="system-notifications" id="systemNotifications"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand" data-node="home">
+        <span class="brand-icon">◈</span>
+        <span class="brand-text">NODE_01</span>
+        <span class="brand-status">:: ACTIVE</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-node="home">[ HOME ]</a></li>
+        <li><a href="#archives" class="nav-link" data-node="archives">[ ARCHIVES ]</a></li>
+        <li><a href="#modules" class="nav-link" data-node="modules">[ MODULES ]</a></li>
+        <li><a href="#comms" class="nav-link" data-node="comms">[ COMMS ]</a></li>
+      </ul>
+      <div class="nav-controls">
+        <span class="nav-time" id="navTime">00:00:00</span>
+        <button class="nav-toggle" id="navToggle">⎔</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="cyber-section active" data-node="home">
+      <div class="section-container">
+        <div class="access-terminal">
+          <div class="terminal-badge">SECURE CHANNEL: ESTABLISHED</div>
+          <div class="terminal-badge ip-display">IP: 203.0.113.0</div>
+          <div class="terminal-badge agent-id">AGENT: 7F3A_92B</div>
+
+          <div class="hero-core">
+            <h1 class="cyber-h1 glitch-text" data-text="IPHONE 15 PRO">
+              <span class="gradient-text">IPHONE 15 PRO</span>
+            </h1>
+            <div class="hero-subtitle">
+              <span class="typewriter" id="typewriterText">FORGED IN TITANIUM</span>
+              <span class="cursor-block">█</span>
+            </div>
+          </div>
+
+          <div class="cta-group">
+            <button class="cyber-btn primary" id="mainCta">
+              <span class="btn-text">CONNECT TO NODE</span>
+              <span class="btn-glow"></span>
+              <span class="btn-particles"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="system-panels" id="systemPanels">
+          <div class="data-card" data-priority="critical">
+            <div class="data-card-header">
+              <div class="status-led active"></div>
+              <span class="card-title">SYSTEM STATUS</span>
+              <span class="card-badge">AES-256</span>
+            </div>
+            <div class="data-card-body">
+              <div class="stat-row">
+                <span class="stat-label">CPU</span>
+                <div class="stat-bar">
+                  <div class="stat-fill" style="width: 34%"></div>
+                </div>
+                <span class="stat-value" id="cpuStat">34%</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">MEM</span>
+                <div class="stat-bar">
+                  <div class="stat-fill" style="width: 72%"></div>
+                </div>
+                <span class="stat-value" id="memStat">72%</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">NET</span>
+                <div class="stat-bar">
+                  <div class="stat-fill" style="width: 18%"></div>
+                </div>
+                <span class="stat-value" id="netStat">18%</span>
+              </div>
+            </div>
+            <div class="data-card-footer">
+              <span class="stream-text">DATA STREAM: ACTIVE</span>
+              <div class="stream-visualizer">
+                <div class="stream-bar"></div>
+                <div class="stream-bar"></div>
+                <div class="stream-bar"></div>
+                <div class="stream-bar"></div>
+                <div class="stream-bar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="data-card" data-priority="standard">
+            <div class="data-card-header">
+              <div class="status-led active"></div>
+              <span class="card-title">ACTIVE CONNECTIONS</span>
+              <span class="card-badge">LIVE</span>
+            </div>
+            <div class="data-card-body">
+              <div class="connection-count">
+                <span class="count-number" id="connectionCount">047</span>
+                <span class="count-label">SECURE NODES</span>
+              </div>
+              <div class="connection-list">
+                <div class="connection-item">
+                  <span class="conn-dot"></span>
+                  <span class="conn-name">NODE_HOME</span>
+                  <span class="conn-status">ACTIVE</span>
+                </div>
+                <div class="connection-item">
+                  <span class="conn-dot"></span>
+                  <span class="conn-name">NODE_ARCHIVE</span>
+                  <span class="conn-status">STANDBY</span>
+                </div>
+                <div class="connection-item">
+                  <span class="conn-dot"></span>
+                  <span class="conn-name">NODE_COMMS</span>
+                  <span class="conn-status">SECURE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="data-card" data-priority="standard">
+            <div class="data-card-header">
+              <div class="status-led active"></div>
+              <span class="card-title">CLEARANCE LEVEL</span>
+              <span class="card-badge">CLASSIFIED</span>
+            </div>
+            <div class="data-card-body clearance-body">
+              <div class="clearance-level">
+                <span class="level-number">5</span>
+                <span class="level-label">ALPHA</span>
+              </div>
+              <div class="clearance-bars">
+                <div class="c-bar filled"></div>
+                <div class="c-bar filled"></div>
+                <div class="c-bar filled"></div>
+                <div class="c-bar filled"></div>
+                <div class="c-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="access-logs">
+          <div class="logs-header">
+            <span class="logs-title">RECENT ACCESS LOGS</span>
+            <span class="logs-count" id="logCount">12 EVENTS</span>
+          </div>
+          <div class="logs-body" id="accessLogs">
+            <div class="log-entry">[<span class="log-time">00:00:00</span>] SECURE CONNECTION ESTABLISHED — NODE_01</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="archives" class="cyber-section" data-node="archives">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="cyber-h2"><span class="bracket">{</span> DATA ARCHIVES <span class="bracket">}</span></h2>
+          <div class="section-sub">ACCESSING SECURE STORAGE NODE</div>
+        </div>
+
+        <div class="archive-filters">
+          <button class="filter-btn active" data-filter="all">[ ALL ]</button>
+          <button class="filter-btn" data-filter="critical">[ CRITICAL ]</button>
+          <button class="filter-btn" data-filter="standard">[ STANDARD ]</button>
+          <button class="filter-btn" data-filter="legacy">[ LEGACY ]</button>
+        </div>
+
+        <div class="archive-grid" id="archiveGrid">
+          <div class="archive-file" data-category="critical">
+            <div class="file-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
+            </div>
+            <div class="file-info">
+              <span class="file-name">TITANIUM_SPEC.dat</span>
+              <span class="file-meta">
+                <span class="file-size">2.4 MB</span>
+                <span class="file-status unlocked">DECRYPTED</span>
+              </span>
+            </div>
+            <button class="file-decrypt" data-file="titanium">▶ DECRYPT</button>
+          </div>
+
+          <div class="archive-file" data-category="critical">
+            <div class="file-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
+            </div>
+            <div class="file-info">
+              <span class="file-name">A17_CHIP_ARCH.dat</span>
+              <span class="file-meta">
+                <span class="file-size">3.8 MB</span>
+                <span class="file-status locked">ENCRYPTED</span>
+              </span>
+            </div>
+            <button class="file-decrypt" data-file="a17">▶ DECRYPT</button>
+          </div>
+
+          <div class="archive-file" data-category="standard">
+            <div class="file-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
+            </div>
+            <div class="file-info">
+              <span class="file-name">CAMERA_SYS_SPEC.dat</span>
+              <span class="file-meta">
+                <span class="file-size">1.9 MB</span>
+                <span class="file-status unlocked">DECRYPTED</span>
+              </span>
+            </div>
+            <button class="file-decrypt" data-file="camera">▶ DECRYPT</button>
+          </div>
+
+          <div class="archive-file" data-category="standard">
+            <div class="file-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
+            </div>
+            <div class="file-info">
+              <span class="file-name">BATTERY_OPT.dat</span>
+              <span class="file-meta">
+                <span class="file-size">1.2 MB</span>
+                <span class="file-status locked">ENCRYPTED</span>
+              </span>
+            </div>
+            <button class="file-decrypt" data-file="battery">▶ DECRYPT</button>
+          </div>
+
+          <div class="archive-file" data-category="legacy">
+            <div class="file-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
+            </div>
+            <div class="file-info">
+              <span class="file-name">IPHONE_PROTO.dat</span>
+              <span class="file-meta">
+                <span class="file-size">4.1 MB</span>
+                <span class="file-status archived">ARCHIVED</span>
+              </span>
+            </div>
+            <button class="file-decrypt" data-file="proto">▶ DECRYPT</button>
+          </div>
+
+          <div class="archive-file" data-category="legacy">
+            <div class="file-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
+            </div>
+            <div class="file-info">
+              <span class="file-name">IOS_CHANGELOG.dat</span>
+              <span class="file-meta">
+                <span class="file-size">0.8 MB</span>
+                <span class="file-status archived">ARCHIVED</span>
+              </span>
+            </div>
+            <button class="file-decrypt" data-file="ios">▶ DECRYPT</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules" class="cyber-section" data-node="modules">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="cyber-h2"><span class="bracket">{</span> LOADED MODULES <span class="bracket">}</span></h2>
+          <div class="section-sub">SYSTEM CAPABILITIES INVENTORY</div>
+        </div>
+
+        <div class="modules-grid" id="modulesGrid">
+          <div class="module-card" data-module="titanium">
+            <div class="module-icon">⬡</div>
+            <h3 class="module-name">TITANIUM_FRAME</h3>
+            <div class="module-meta">AEROSPACE GRADE | v2.0</div>
+            <p class="module-desc">Aerospace-grade titanium alloy — strength-to-weight ratio optimized for orbital re-entry specifications.</p>
+            <div class="module-specs">
+              <div class="spec-row">
+                <span>STRENGTH</span>
+                <div class="spec-bar"><div class="spec-fill" style="width: 98%"></div></div>
+              </div>
+              <div class="spec-row">
+                <span>WEIGHT</span>
+                <div class="spec-bar"><div class="spec-fill" style="width: 35%"></div></div>
+              </div>
+            </div>
+            <div class="module-footer">MODULE STATUS: <span class="status-active">ACTIVE</span></div>
+          </div>
+
+          <div class="module-card" data-module="a17">
+            <div class="module-icon">⬢</div>
+            <h3 class="module-name">A17_PRO_GPU</h3>
+            <div class="module-meta">6-CORE ARCHITECTURE | v4.2</div>
+            <p class="module-desc">Next-gen GPU with ray-tracing acceleration — 6-core design redefining mobile graphics.</p>
+            <div class="module-specs">
+              <div class="spec-row">
+                <span>PERFORMANCE</span>
+                <div class="spec-bar"><div class="spec-fill" style="width: 95%"></div></div>
+              </div>
+              <div class="spec-row">
+                <span>EFFICIENCY</span>
+                <div class="spec-bar"><div class="spec-fill" style="width: 78%"></div></div>
+              </div>
+            </div>
+            <div class="module-footer">MODULE STATUS: <span class="status-active">ACTIVE</span></div>
+          </div>
+
+          <div class="module-card" data-module="camera">
+            <div class="module-icon">◈</div>
+            <h3 class="module-name">OPTICAL_SYS</h3>
+            <div class="module-meta">48MP | 5x TELEPHOTO</div>
+            <p class="module-desc">Advanced quad-pixel sensor with longest optical zoom in iPhone history. Low-light optimized.</p>
+            <div class="module-specs">
+              <div class="spec-row">
+                <span>RESOLUTION</span>
+                <div class="spec-bar"><div class="spec-fill" style="width: 92%"></div></div>
+              </div>
+              <div class="spec-row">
+                <span>LOW-LIGHT</span>
+                <div class="spec-bar"><div class="spec-fill" style="width: 85%"></div></div>
+              </div>
+            </div>
+            <div class="module-footer">MODULE STATUS: <span class="status-active">ACTIVE</span></div>
+          </div>
+
+          <div class="module-card" data-module="display">
+            <div class="module-icon">▣</div>
+            <h3 class="module-name">DISPLAY_ENGINE</h3>
+            <div class="module-meta">OLED | 120Hz PRO MOTION</div>
+            <p class="module-desc">Super Retina XDR display with ProMotion technology — adaptive refresh up to 120Hz.</p>
+            <div class="module-specs">
+              <div class="spec-row">
+                <span>BRIGHTNESS</span>
+                <div class="spec-bar"><div class="spec-fill" style="width: 88%"></div></div>
+              </div>
+              <div class="spec-row">
+                <span>COLOR ACC</span>
+                <div class="spec-bar"><div class="spec-fill" style="width: 96%"></div></div>
+              </div>
+            </div>
+            <div class="module-footer">MODULE STATUS: <span class="status-active">ACTIVE</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comms" class="cyber-section" data-node="comms">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="cyber-h2"><span class="bracket">{</span> COMMS CHANNELS <span class="bracket">}</span></h2>
+          <div class="section-sub">ENCRYPTED TRANSMISSION PROTOCOL</div>
+        </div>
+
+        <div class="comms-container">
+          <div class="comms-terminal">
+            <div class="comms-header">
+              <div class="comms-led"></div>
+              <span>SECURE TERMINAL v4.2.0</span>
+              <span class="comms-encryption">ENC: AES-256</span>
+            </div>
+            <div class="comms-output" id="commsOutput">
+              <div class="terminal-line">> SECURE CHANNEL INITIALIZED</div>
+              <div class="terminal-line">> ENCRYPTION HANDSHAKE: COMPLETE</div>
+              <div class="terminal-line">> AWAITING INPUT...</div>
+            </div>
+            <div class="comms-input-line">
+              <span class="prompt">AGENT_7F3A_92B@NODE:~$</span>
+              <input type="text" class="comms-input" id="commsInput" placeholder="ENTER COMMAND..." autocomplete="off" spellcheck="false">
+            </div>
+            <div class="comms-hints">
+              <span>COMMANDS: help | status | scan | clear | connect | decrypt</span>
+            </div>
+          </div>
+
+          <div class="comms-form" id="commsForm">
+            <div class="data-card" data-priority="standard">
+              <div class="data-card-header">
+                <div class="status-led active"></div>
+                <span class="card-title">TRANSMIT PACKET</span>
+                <span class="card-badge">SECURE</span>
+              </div>
+              <div class="data-card-body">
+                <div class="form-field">
+                  <span class="field-prompt">ENTER DESIGNATION ></span>
+                  <input type="text" id="formName" placeholder="OPERATOR ID" class="cyber-input">
+                </div>
+                <div class="form-field">
+                  <span class="field-prompt">ENTER CHANNEL ></span>
+                  <input type="email" id="formEmail" placeholder="COMMS ADDRESS" class="cyber-input">
+                </div>
+                <div class="form-field">
+                  <span class="field-prompt">TRANSMIT MESSAGE ></span>
+                  <textarea id="formMessage" placeholder="ENCRYPTED PAYLOAD" class="cyber-textarea"></textarea>
+                </div>
+                <div class="signal-meter">
+                  <span>SIGNAL STRENGTH</span>
+                  <div class="signal-bars" id="signalBars">
+                    <div class="s-bar"></div>
+                    <div class="s-bar"></div>
+                    <div class="s-bar"></div>
+                    <div class="s-bar"></div>
+                    <div class="s-bar"></div>
+                  </div>
+                </div>
+                <button class="cyber-btn primary" id="transmitBtn">
+                  <span class="btn-text">ENCRYPT & TRANSMIT</span>
+                  <span class="btn-glow"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cyber-footer">
+    <div class="footer-container">
+      <div class="footer-data">
+        <span>SYSTEM NODE v4.2.0</span>
+        <span class="footer-sep">|</span>
+        <span>UPTIME: <span id="uptimeDisplay">00:00:00</span></span>
+        <span class="footer-sep">|</span>
+        <span>KERNEL: x86_64</span>
+        <span class="footer-sep">|</span>
+        <span>MEM: 32GB</span>
+      </div>
+      <div class="footer-links">
+        <a href="#" class="footer-link" data-action="privacy">[ PRIVACY PROTOCOL ]</a>
+        <a href="#" class="footer-link" data-action="terms">[ TERMS OF ACCESS ]</a>
+        <a href="#" class="footer-link" data-action="legal">[ LEGAL FRAMEWORK ]</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 CYBER NODE — ALL RIGHTS RESERVED</span>
+        <span class="footer-quote">"DATA IS THE NEW CURRENCY"</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="fileModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">DECRYPTING FILE</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="decrypt-progress">
+          <div class="decrypt-bar" id="decryptBar"></div>
+          <span class="decrypt-percent" id="decryptPercent">0%</span>
+        </div>
+        <div class="decrypt-content" id="decryptContent">
+          <div class="decrypt-placeholder">INITIALIZING DECRYPTION PROTOCOL...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="konami-overlay" id="konamiOverlay">
+    <div class="konami-content">
+      <h2 class="cyber-h2">DEEP ACCESS GRANTED</h2>
+      <p>SYSTEM OVERRIDE PROTOCOLS ENGAGED</p>
+      <div class="konami-stats">
+        <div>NODE DEPTH: LEVEL 7</div>
+        <div>ACCESS: UNRESTRICTED</div>
+        <div>PROTOCOL: EYES ONLY</div>
+      </div>
+      <button class="cyber-btn primary" id="konamiClose">TERMINATE SESSION</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

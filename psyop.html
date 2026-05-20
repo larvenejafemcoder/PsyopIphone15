@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>◢ PSYOP GANG // CYBER DECKS ◣</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --neon-magenta: #ff00aa;
+  --blood-red: #d1002b;
+  --deep-violet: #2a0050;
+  --electric-crimson: #ff003c;
+  --dark-bg: #0a0012;
+  --terminal-green: #00ff88;
+  --hacker-cyan: #00e5ff;
+  --glow-magenta: 0 0 10px #ff00aa, 0 0 30px #ff00aa55, 0 0 60px #ff00aa22;
+  --glow-red: 0 0 10px #d1002b, 0 0 30px #d1002b55, 0 0 60px #d1002b22;
+  --glow-crimson: 0 0 10px #ff003c, 0 0 30px #ff003c55;
+  --font-display: 'Orbitron', 'Share Tech Mono', monospace;
+  --font-mono: 'Share Tech Mono', 'JetBrains Mono', monospace;
+  --font-body: 'JetBrains Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--dark-bg);
+  color: #e0d0f0;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(255, 0, 170, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(210, 0, 43, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 0%, rgba(42, 0, 80, 0.4) 0%, transparent 60%);
+  z-index: 0;
+  animation: bgPulse 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes bgPulse {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* CRT overlay */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0, 0, 0, 0.06) 2px, rgba(0, 0, 0, 0.06) 4px
+  );
+}
+
+/* Scanlines */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent, transparent 2px,
+    rgba(255, 0, 170, 0.012) 2px, rgba(255, 0, 170, 0.012) 4px
+  );
+  animation: scanlineMove 4s linear infinite;
+}
+
+@keyframes scanlineMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 24px; }
+}
+
+/* Static noise */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9996;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  animation: noiseShift 0.5s steps(4) infinite;
+}
+
+@keyframes noiseShift {
+  0% { background-position: 0 0; }
+  25% { background-position: -64px 32px; }
+  50% { background-position: 32px -64px; }
+  75% { background-position: -32px 64px; }
+}
+
+/* Outer container with animated gradient border */
+.outer-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  margin: 20px auto;
+  padding: 4px;
+  border-radius: 4px;
+  z-index: 1;
+  background: linear-gradient(135deg, var(--neon-magenta), var(--blood-red), var(--deep-violet), var(--electric-crimson));
+  background-size: 400% 400%;
+  animation: borderGlow 4s ease-in-out infinite;
+  box-shadow:
+    0 0 30px rgba(255, 0, 170, 0.2),
+    0 0 60px rgba(210, 0, 43, 0.1),
+    inset 0 0 30px rgba(255, 0, 170, 0.05);
+}
+
+@keyframes borderGlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.inner-container {
+  position: relative;
+  background: rgba(10, 0, 18, 0.97);
+  padding: 28px 24px;
+  overflow: hidden;
+}
+
+.inner-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 0, 170, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(210, 0, 43, 0.03) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 20px 10px 10px;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 0, 170, 0.15);
+  margin-bottom: 24px;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-magenta), var(--blood-red), transparent);
+  animation: headerLinePulse 3s ease-in-out infinite;
+}
+
+@keyframes headerLinePulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.psyop-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(135deg, var(--neon-magenta), var(--electric-crimson), var(--blood-red));
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(255, 0, 170, 0.4)) drop-shadow(0 0 40px rgba(210, 0, 43, 0.2));
+  line-height: 1.2;
+}
+
+.psyop-title .slash {
+  color: var(--hacker-cyan);
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  background: none;
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.6));
+}
+
+.psyop-sub {
+  font-family: var(--font-mono);
+  font-size: clamp(0.55rem, 1.5vw, 0.85rem);
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.25em;
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+
+.psyop-sub span {
+  display: inline-block;
+  padding: 0 10px;
+  border-right: 1px solid rgba(255, 0, 170, 0.2);
+}
+
+.psyop-sub span:last-child { border-right: none; }
+
+/* Status bar */
+.status-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 14px 0 18px;
+}
+
+.status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 0, 170, 0.25);
+  color: rgba(255, 255, 255, 0.6);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-badge .led {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-badge .led.green { background: var(--terminal-green); box-shadow: 0 0 6px var(--terminal-green); animation: ledPulse 1.5s ease-in-out infinite; }
+.status-badge .led.red { background: var(--blood-red); box-shadow: 0 0 6px var(--blood-red); animation: ledPulse 0.8s ease-in-out infinite; }
+.status-badge .led.cyan { background: var(--hacker-cyan); box-shadow: 0 0 6px var(--hacker-cyan); animation: ledPulse 2s ease-in-out infinite; }
+
+@keyframes ledPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.encryption-rotator {
+  color: var(--hacker-cyan);
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+  font-weight: 700;
+}
+
+/* Terminal window */
+.terminal-window {
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  background: rgba(0, 5, 10, 0.85);
+  margin: 16px 0 20px;
+  font-family: var(--font-mono);
+  position: relative;
+  overflow: hidden;
+}
+
+.terminal-window::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 229, 255, 0.02) 100%);
+  pointer-events: none;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(0, 229, 255, 0.05);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: rgba(0, 229, 255, 0.4);
+  text-transform: uppercase;
+}
+
+.terminal-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blood-red);
+  box-shadow: 0 0 4px var(--blood-red);
+}
+
+.terminal-dot:nth-child(2) { background: var(--terminal-green); box-shadow: 0 0 4px var(--terminal-green); }
+.terminal-dot:nth-child(3) { background: rgba(255,255,255,0.2); box-shadow: none; }
+
+.terminal-body {
+  padding: 14px 14px 10px;
+  min-height: 90px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.terminal-line {
+  font-size: 0.65rem;
+  line-height: 1.4;
+  color: var(--terminal-green);
+  text-shadow: 0 0 6px rgba(0, 255, 136, 0.3);
+  opacity: 0;
+  animation: termFadeIn 0.3s ease forwards;
+}
+
+@keyframes termFadeIn {
+  to { opacity: 1; }
+}
+
+.terminal-line .highlight-red { color: var(--blood-red); text-shadow: 0 0 8px rgba(210,0,43,0.5); }
+.terminal-line .highlight-cyan { color: var(--hacker-cyan); text-shadow: 0 0 8px rgba(0,229,255,0.5); }
+.terminal-line .highlight-magenta { color: var(--neon-magenta); text-shadow: 0 0 8px rgba(255,0,170,0.5); }
+.terminal-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 13px;
+  background: var(--terminal-green);
+  box-shadow: 0 0 6px var(--terminal-green);
+  animation: crtBlink 0.8s step-end infinite;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+@keyframes crtBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Countdown */
+.countdown-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 2.5vw, 1.3rem);
+  letter-spacing: 0.15em;
+  border-top: 1px solid rgba(255, 0, 170, 0.1);
+  border-bottom: 1px solid rgba(255, 0, 170, 0.1);
+  margin: 8px 0 20px;
+}
+
+.countdown-label {
+  color: rgba(255,255,255,0.3);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.countdown-timer {
+  color: var(--blood-red);
+  text-shadow: 0 0 10px rgba(210,0,43,0.6), 0 0 30px rgba(210,0,43,0.2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.countdown-timer.glitch {
+  animation: countGlitch 0.15s ease 3;
+}
+
+@keyframes countGlitch {
+  0% { transform: translate(0); opacity: 1; }
+  25% { transform: translate(-3px, 1px); opacity: 0.8; text-shadow: -2px 0 var(--neon-magenta); }
+  50% { transform: translate(3px, -1px); opacity: 1; text-shadow: 2px 0 var(--hacker-cyan); }
+  75% { transform: translate(-1px, 2px); opacity: 0.9; text-shadow: -2px 0 var(--blood-red); }
+}
+
+/* Mainframe button */
+.mainframe-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hack-btn {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(0.6rem, 1.5vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, rgba(255, 0, 170, 0.15), rgba(210, 0, 43, 0.15));
+  border: 2px solid var(--neon-magenta);
+  color: var(--neon-magenta);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 10px rgba(255, 0, 170, 0.5);
+  box-shadow: 0 0 20px rgba(255, 0, 170, 0.1), inset 0 0 20px rgba(255, 0, 170, 0.05);
+}
+
+.hack-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.hack-btn:hover::before { transform: translateX(100%); }
+
+.hack-btn:hover {
+  border-color: var(--electric-crimson);
+  color: var(--electric-crimson);
+  box-shadow: 0 0 40px rgba(255, 0, 60, 0.3), inset 0 0 30px rgba(255, 0, 60, 0.1);
+  transform: translateY(-2px);
+}
+
+.hack-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.hack-btn .btn-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.45rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.25);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* Breach overlay */
+.breach-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 0, 18, 0.92);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.breach-overlay.active { display: flex; }
+
+.breach-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255, 0, 170, 0.03) 3px, rgba(255, 0, 170, 0.03) 6px),
+    repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(210, 0, 43, 0.03) 3px, rgba(210, 0, 43, 0.03) 6px);
+  pointer-events: none;
+  animation: breachGrid 2s linear infinite;
+}
+
+@keyframes breachGrid {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(6px, 6px); }
+}
+
+.breach-box {
+  border: 2px solid var(--electric-crimson);
+  padding: 30px 40px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  background: rgba(10, 0, 18, 0.95);
+  box-shadow: 0 0 60px rgba(255, 0, 60, 0.2), inset 0 0 60px rgba(255, 0, 60, 0.05);
+  position: relative;
+}
+
+.breach-box::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: inherit;
+  filter: blur(10px);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: breachBoxPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes breachBoxPulse {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.7; }
+}
+
+.breach-title {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--electric-crimson);
+  text-shadow: 0 0 20px rgba(255, 0, 60, 0.6);
+  margin-bottom: 8px;
+}
+
+.breach-status {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--terminal-green);
+  text-shadow: 0 0 8px rgba(0,255,136,0.4);
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+}
+
+.breach-close-btn {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  padding: 10px 24px;
+  background: transparent;
+  border: 1px solid var(--terminal-green);
+  color: var(--terminal-green);
+  cursor: pointer;
+  margin-top: 16px;
+  transition: all 0.3s ease;
+}
+
+.breach-close-btn:hover {
+  background: rgba(0, 255, 136, 0.1);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+}
+
+/* GANGSIG tracker */
+.gangsig-tracker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 0, 170, 0.1);
+  margin: 10px 0;
+}
+
+.gangsig-tracker .sig-value {
+  color: var(--neon-magenta);
+  text-shadow: 0 0 6px rgba(255,0,170,0.4);
+  font-weight: 700;
+}
+
+/* Product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.product-card {
+  position: relative;
+  border: 1px solid rgba(255, 0, 170, 0.2);
+  background: rgba(10, 0, 18, 0.6);
+  backdrop-filter: blur(8px);
+  padding: 18px;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(255, 0, 170, 0.03));
+  pointer-events: none;
+}
+
+.product-card::after {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px; right: -1px; bottom: -1px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--neon-magenta), var(--blood-red), var(--deep-violet), var(--electric-crimson)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.product-card:hover::after { opacity: 1; }
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 0, 170, 0.4);
+  box-shadow: 0 8px 40px rgba(255, 0, 170, 0.15), 0 0 80px rgba(210, 0, 43, 0.05);
+}
+
+.classified-stamp {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: var(--font-display);
+  font-size: 0.45rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--blood-red);
+  border: 1px solid var(--blood-red);
+  padding: 2px 6px;
+  transform: rotate(12deg);
+  opacity: 0.6;
+  text-shadow: 0 0 6px rgba(210,0,43,0.3);
+}
+
+.product-card:hover .classified-stamp {
+  animation: stampGlitch 0.2s ease 2;
+}
+
+@keyframes stampGlitch {
+  0% { transform: rotate(12deg) translate(0); }
+  50% { transform: rotate(15deg) translate(-2px, 1px); }
+}
+
+.card-badge-top {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.card-badge-top .highlight { color: var(--neon-magenta); text-shadow: 0 0 6px rgba(255,0,170,0.3); }
+
+.card-image {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 12px;
+  position: relative;
+}
+
+.card-image .phone-silhouette {
+  font-size: 4rem;
+  filter: drop-shadow(0 0 20px rgba(255, 0, 170, 0.3));
+  line-height: 1;
+}
+
+.card-image .glow-ring {
+  position: absolute;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 0, 170, 0.15);
+  animation: ringPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.card-image .glow-ring:nth-child(2) {
+  width: 100px; height: 100px;
+  animation-delay: 0.5s;
+  border-color: rgba(210, 0, 43, 0.1);
+}
+
+@keyframes ringPulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.2); opacity: 0.1; }
+}
+
+.product-name {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.product-name .glitch-on-hover {
+  transition: all 0.2s ease;
+}
+
+.product-card:hover .product-name { color: var(--neon-magenta); text-shadow: 0 0 10px rgba(255,0,170,0.3); }
+
+.product-alias {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.15em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.product-specs {
+  border-top: 1px solid rgba(255, 0, 170, 0.1);
+  border-bottom: 1px solid rgba(255, 0, 170, 0.1);
+  padding: 10px 0;
+  margin: 8px 0 12px;
+}
+
+.spec-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: rgba(255,255,255,0.5);
+  padding: 3px 0;
+  letter-spacing: 0.05em;
+}
+
+.spec-line .spec-sep { color: rgba(255, 0, 170, 0.3); }
+.spec-line .spec-val { color: rgba(255,255,255,0.7); }
+
+.spec-line .spec-highlight {
+  color: var(--terminal-green);
+  text-shadow: 0 0 6px rgba(0,255,136,0.3);
+}
+
+.deploy-btn {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid var(--neon-magenta);
+  color: var(--neon-magenta);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: auto;
+  text-shadow: 0 0 6px rgba(255,0,170,0.2);
+}
+
+.deploy-btn:hover {
+  background: rgba(255, 0, 170, 0.1);
+  box-shadow: 0 0 20px rgba(255, 0, 170, 0.2), inset 0 0 20px rgba(255, 0, 170, 0.05);
+}
+
+.deploy-btn:active {
+  transform: scale(0.95);
+}
+
+/* Footer gang signature */
+footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 0, 170, 0.1);
+  text-align: center;
+}
+
+.gang-sig {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.15);
+  line-height: 1.8;
+}
+
+.gang-sig .sig-symbols {
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  color: rgba(255, 0, 170, 0.2);
+  text-shadow: 0 0 10px rgba(255,0,170,0.1);
+}
+
+.gang-sig .sig-handle {
+  color: var(--neon-magenta);
+  text-shadow: 0 0 8px rgba(255,0,170,0.2);
+}
+
+.gang-sig .sig-divider {
+  display: block;
+  width: 60px;
+  height: 1px;
+  margin: 8px auto;
+  background: linear-gradient(90deg, transparent, var(--neon-magenta), transparent);
+}
+
+/* Mouse-following glitch light */
+.glitcher {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9995;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 0, 170, 0.08), transparent 70%);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  transition: all 0.08s linear;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .outer-frame { margin: 10px; }
+  .inner-container { padding: 16px 12px; }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .status-bar { gap: 8px; }
+  .status-badge { font-size: 0.5rem; padding: 4px 8px; }
+
+  .terminal-body { min-height: 70px; max-height: 120px; }
+  .terminal-line { font-size: 0.55rem; }
+
+  .hack-btn { padding: 12px 20px; font-size: 0.6rem; }
+
+  .countdown-row { font-size: 0.9rem; flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .psyop-sub span { display: block; border-right: none; padding: 2px 0; }
+  .breach-box { padding: 20px; }
+}
+
+/* Glitch keyframes used by JS */
+@keyframes glitchScreen {
+  0% { filter: hue-rotate(0deg) brightness(1); transform: translate(0); }
+  10% { filter: hue-rotate(90deg) brightness(1.3); transform: translate(-5px, 3px); }
+  20% { filter: hue-rotate(180deg) brightness(0.9); transform: translate(5px, -3px); }
+  30% { filter: hue-rotate(270deg) brightness(1.2); transform: translate(-3px, 5px); }
+  40% { filter: hue-rotate(360deg) brightness(1); transform: translate(3px, -5px); }
+  50% { filter: hue-rotate(0deg) brightness(1); transform: translate(0); }
+  100% { filter: none; transform: translate(0); }
+}
+
+.glitch-active {
+  animation: glitchScreen 0.6s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark-bg); }
+::-webkit-scrollbar-thumb { background: var(--neon-magenta); box-shadow: 0 0 6px rgba(255,0,170,0.3); }
+</style>
+</head>
+<body>
+
+<div class="crt-overlay"></div>
+<div class="scanlines"></div>
+<div class="noise-overlay"></div>
+<div class="glitcher" id="glitcher"></div>
+
+<div class="outer-frame">
+  <div class="inner-container">
+
+    <header>
+      <h1 class="psyop-title">
+        ◢ PSYOP GANG <span class="slash">//</span> CYBER DECKS ◣
+      </h1>
+      <div class="psyop-sub">
+        <span>encrypted mobile units</span>
+        <span>black market edition</span>
+        <span>untraceable terminals</span>
+      </div>
+
+      <div class="status-bar">
+        <span class="status-badge">
+          <span class="led green"></span>
+          ENCRYPTION: <span class="encryption-rotator" id="encRotator">AES-256</span>
+        </span>
+        <span class="status-badge">
+          <span class="led cyan"></span>
+          NODES: <span id="nodeCount">047</span>
+        </span>
+        <span class="status-badge">
+          <span class="led red"></span>
+          GHOST PROTOCOL: ACTIVE
+        </span>
+        <span class="status-badge">
+          SIGNAL: <span id="signalStrength">94%</span>
+        </span>
+      </div>
+    </header>
+
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <span class="terminal-dot"></span>
+        <span class="terminal-dot"></span>
+        <span class="terminal-dot"></span>
+        UNDERNET TERMINAL v3.7.1 — SECURE CHANNEL
+      </div>
+      <div class="terminal-body" id="terminalBody">
+        <div class="terminal-line" style="animation-delay: 0.1s">
+          > <span class="highlight-cyan">WELCOME TO THE UNDERNET</span>
+          <span class="terminal-cursor"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="countdown-row">
+      <span class="countdown-label">◈ ACCESS GRANTED FOR:</span>
+      <span class="countdown-timer" id="countdownTimer">47:88:22</span>
+      <span class="countdown-label">UNTIL AUTO-PURGE ◈</span>
+    </div>
+
+    <div class="gangsig-tracker">
+      <span>◈ GANGSIG TRACKER ◈</span>
+      <span class="sig-value" id="gangsigValue">#PSYOP_ACTIVE</span>
+      <span>|</span>
+      <span>MEMBERS ONLINE: <span id="membersOnline">1,337</span></span>
+      <span>|</span>
+      <span>NODE STATUS: <span id="nodeStatus" style="color:var(--terminal-green);text-shadow:0 0 6px rgba(0,255,136,0.3);">SECURE</span></span>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="classified-stamp">CLASSIFIED</div>
+        <div class="card-badge-top"><span class="highlight">◈ PSYOP-GRADE</span> // NEURAL DECK</div>
+        <div class="card-image">
+          <div class="glow-ring"></div>
+          <div class="glow-ring"></div>
+          <div class="phone-silhouette">📱</div>
+        </div>
+        <div class="product-name">PHANTOM<span style="color:var(--neon-magenta)">-X</span></div>
+        <div class="product-alias">NEURAL-LINK SLAB // BLACK OPS EDITION</div>
+        <div class="product-specs">
+          <div class="spec-line"><span class="spec-sep">◆</span> RAM: <span class="spec-val">16GB DDR5</span> <span class="spec-sep">//</span> ENCRYPTION: <span class="spec-val">AES-256</span></div>
+          <div class="spec-line"><span class="spec-sep">◆</span> GHOST MODE: <span class="spec-highlight">ACTIVE</span> <span class="spec-sep">//</span> SPOOF: <span class="spec-val">HARDWARE-LEVEL</span></div>
+          <div class="spec-line"><span class="spec-sep">◆</span> NEURAL LINK: <span class="spec-val">10Gbps</span> <span class="spec-sep">//</span> COOLING: <span class="spec-val">CRYO-PHASE</span></div>
+        </div>
+        <button class="deploy-btn" data-unit="Phantom-X">◈ DEPLOY UNIT</button>
+      </div>
+
+      <div class="product-card">
+        <div class="classified-stamp">EYES ONLY</div>
+        <div class="card-badge-top"><span class="highlight">◈ CYBER-DECK</span> // TACTICAL UNIT</div>
+        <div class="card-image">
+          <div class="glow-ring"></div>
+          <div class="glow-ring"></div>
+          <div class="phone-silhouette">📱</div>
+        </div>
+        <div class="product-name">SHADOW<span style="color:var(--blood-red)">-7</span></div>
+        <div class="product-alias">PSYCHO-OPS DEVICE // TACTICAL EDITION</div>
+        <div class="product-specs">
+          <div class="spec-line"><span class="spec-sep">◆</span> RAM: <span class="spec-val">32GB DDR6</span> <span class="spec-sep">//</span> ENCRYPTION: <span class="spec-val">QUANTUM-X</span></div>
+          <div class="spec-line"><span class="spec-sep">◆</span> GHOST MODE: <span class="spec-highlight">ACTIVE</span> <span class="spec-sep">//</span> SPOOF: <span class="spec-val">MIL-GRADE</span></div>
+          <div class="spec-line"><span class="spec-sep">◆</span> SIGNAL JAM: <span class="spec-val">2.4-5.8GHz</span> <span class="spec-sep">//</span> BATTERY: <span class="spec-val">72H GHOST</span></div>
+        </div>
+        <button class="deploy-btn" data-unit="Shadow-7">◈ ACTIVATE PSYOP</button>
+      </div>
+
+      <div class="product-card">
+        <div class="classified-stamp">RESTRICTED</div>
+        <div class="card-badge-top"><span class="highlight">◈ HACKER DECK</span> // INFILTRATION</div>
+        <div class="card-image">
+          <div class="glow-ring"></div>
+          <div class="glow-ring"></div>
+          <div class="phone-silhouette">📱</div>
+        </div>
+        <div class="product-name">GHOST<span style="color:var(--hacker-cyan)">-PROTO</span></div>
+        <div class="product-alias">INFILTRATION TERMINAL // ZERO-FOOTPRINT</div>
+        <div class="product-specs">
+          <div class="spec-line"><span class="spec-sep">◆</span> RAM: <span class="spec-val">64GB DDR6</span> <span class="spec-sep">//</span> ENCRYPTION: <span class="spec-val">CHAOS-512</span></div>
+          <div class="spec-line"><span class="spec-sep">◆</span> GHOST MODE: <span class="spec-highlight">ACTIVE</span> <span class="spec-sep">//</span> SPOOF: <span class="spec-val">DEEP-COVER</span></div>
+          <div class="spec-line"><span class="spec-sep">◆</span> AI DECOY: <span class="spec-val">ACTIVE</span> <span class="spec-sep">//</span> TRACE: <span class="spec-val">IMPOSSIBLE</span></div>
+        </div>
+        <button class="deploy-btn" data-unit="Ghost-Proto">◈ DEPLOY UNIT</button>
+      </div>
+
+      <div class="product-card">
+        <div class="classified-stamp">TOP SECRET</div>
+        <div class="card-badge-top"><span class="highlight">◈ COMMAND DECK</span> // OVERLORD</div>
+        <div class="card-image">
+          <div class="glow-ring"></div>
+          <div class="glow-ring"></div>
+          <div class="phone-silhouette">📱</div>
+        </div>
+        <div class="product-name">OVERLORD<span style="color:var(--electric-crimson)">-X</span></div>
+        <div class="product-alias">COMMAND TERMINAL // NETWORK OVERLORD</div>
+        <div class="product-specs">
+          <div class="spec-line"><span class="spec-sep">◆</span> RAM: <span class="spec-val">128GB DDR7</span> <span class="spec-sep">//</span> ENCRYPTION: <span class="spec-val">NATO-LEVEL</span></div>
+          <div class="spec-line"><span class="spec-sep">◆</span> GHOST MODE: <span class="spec-highlight">PERMANENT</span> <span class="spec-sep">//</span> SPOOF: <span class="spec-val">SATELLITE</span></div>
+          <div class="spec-line"><span class="spec-sep">◆</span> BOTNET CAP: <span class="spec-val">10,000 UNITS</span> <span class="spec-sep">//</span> FIREWALL: <span class="spec-val">IMPENETRABLE</span></div>
+        </div>
+        <button class="deploy-btn" data-unit="Overlord-X">◈ ACTIVATE PSYOP</button>
+      </div>
+    </div>
+
+    <div class="mainframe-area">
+      <button class="hack-btn" id="hackBtn">
+        ⚡ HACK THE MAINFRAME
+        <span class="btn-sub">// BREACH FIREWALL // DEPLOY EXPLOIT</span>
+      </button>
+    </div>
+
+    <footer>
+      <div class="gang-sig">
+        <div class="sig-symbols">☠ ◆ ◈ ⚔ ▲ ◆ ⚡ ◈ ☠</div>
+        <div class="sig-divider"></div>
+        <span class="sig-handle">// PSYOP_GANG // CYBER_DECKS //</span>
+        <br>
+        <span>OPERATING SINCE [REDACTED] // ALL UNITS TRACE-PROOF</span>
+        <br>
+        <span>☠ "YOU ARE NOT BEING WATCHED. YOU ARE BEING ARCHIVED." ☠</span>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- Breach Overlay -->
+<div class="breach-overlay" id="breachOverlay">
+  <div class="breach-box">
+    <div class="breach-title">◈ BREACH INITIATED ◈</div>
+    <div class="breach-status" id="breachStatus">DECRYPTING FIREWALL...</div>
+    <div class="breach-status" style="color:var(--hacker-cyan);font-size:0.6rem;margin-top:12px;" id="breachProgress"></div>
+    <button class="breach-close-btn" id="breachClose">◈ ACKNOWLEDGE</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // Terminal typing effect
+  const terminalLines = [
+    { text: '> <span class="highlight-cyan">WELCOME TO THE UNDERNET</span>', delay: 300 },
+    { text: '> <span class="highlight-magenta">SIGNAL HANDSHAKE: SECURE</span>', delay: 800 },
+    { text: '> <span class="highlight-red">WARNING: 12 ACTIVE LISTENERS DETECTED</span>', delay: 1300 },
+    { text: '> <span class="highlight-cyan">ROUTING THROUGH 7 PROXY NODES...</span>', delay: 1800 },
+    { text: '> <span class="highlight-cyan">CONNECTION ESTABLISHED — IDENTITY: MASKED</span>', delay: 2300 },
+    { text: '> <span class="highlight-magenta">GANGSIG VERIFIED: #PSYOP_ACTIVE</span>', delay: 2800 },
+    { text: '> <span class="terminal-green">READY FOR DEPLOYMENT. AWAITING COMMAND.</span>', delay: 3300 },
+  ];
+
+  const terminalBody = document.getElementById('terminalBody');
+  let termIndex = 0;
+
+  function addTerminalLine() {
+    if (termIndex >= terminalLines.length) return;
+    const line = terminalLines[termIndex];
+    const div = document.createElement('div');
+    div.className = 'terminal-line';
+    div.style.animationDelay = '0.1s';
+    div.innerHTML = line.text;
+    // Remove cursor from previous last line
+    const cursorEl = terminalBody.querySelector('.terminal-cursor');
+    if (cursorEl) cursorEl.remove();
+    terminalBody.appendChild(div);
+    // Add cursor to new line
+    const cursor = document.createElement('span');
+    cursor.className = 'terminal-cursor';
+    div.appendChild(cursor);
+    terminalBody.scrollTop = terminalBody.scrollHeight;
+    termIndex++;
+    if (termIndex < terminalLines.length) {
+      setTimeout(addTerminalLine, line.delay || 500);
+    }
+  }
+
+  // Start terminal after a brief delay
+  setTimeout(addTerminalLine, 500);
+
+  // Encryption badge rotator
+  const encTypes = ['AES-256', 'QUANTUM-X', 'CHAOS-512', 'SERPENT-256', 'TWOFISH-128', 'NATO-LEVEL'];
+  let encIdx = 0;
+  const encEl = document.getElementById('encRotator');
+  setInterval(() => {
+    encIdx = (encIdx + 1) % encTypes.length;
+    if (encEl) encEl.textContent = encTypes[encIdx];
+  }, 1800);
+
+  // Signal strength
+  const sigEl = document.getElementById('signalStrength');
+  setInterval(() => {
+    if (sigEl) sigEl.textContent = Math.floor(Math.random() * 15 + 85) + '%';
+  }, 2200);
+
+  // Members online
+  const membersEl = document.getElementById('membersOnline');
+  setInterval(() => {
+    if (membersEl) {
+      const base = 1337;
+      const variance = Math.floor(Math.random() * 200 - 100);
+      membersEl.textContent = (base + variance).toLocaleString();
+    }
+  }, 4000);
+
+  // Countdown timer
+  const countEl = document.getElementById('countdownTimer');
+  let totalSeconds = 47 * 3600 + 88 * 60 + 22;
+
+  function updateCountdown() {
+    if (totalSeconds <= 0) {
+      totalSeconds = 47 * 3600 + 88 * 60 + 22;
+      if (countEl) countEl.classList.add('glitch');
+      setTimeout(() => { if (countEl) countEl.classList.remove('glitch'); }, 500);
+    }
+    totalSeconds--;
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    if (countEl) countEl.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  setInterval(updateCountdown, 1000);
+
+  // Mouse-following glitch light
+  const glitcher = document.getElementById('glitcher');
+  let glitchX = window.innerWidth / 2;
+  let glitchY = window.innerHeight / 2;
+  document.addEventListener('mousemove', (e) => {
+    glitchX = e.clientX;
+    glitchY = e.clientY;
+    glitcher.style.transform = `translate(${glitchX}px, ${glitchY}px)`;
+    glitcher.style.background = `radial-gradient(circle, rgba(255, 0, 170, ${0.05 + Math.random() * 0.06}), transparent 70%)`;
+  });
+
+  // HACK THE MAINFRAME button
+  const hackBtn = document.getElementById('hackBtn');
+  const breachOverlay = document.getElementById('breachOverlay');
+  const breachStatus = document.getElementById('breachStatus');
+  const breachProgress = document.getElementById('breachProgress');
+  const breachClose = document.getElementById('breachClose');
+
+  function playBeep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.setValueAtTime(660, ctx.currentTime + 0.1);
+      osc.frequency.setValueAtTime(440, ctx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.4);
+    } catch(e) { /* silent fail */ }
+  }
+
+  hackBtn.addEventListener('click', () => {
+    playBeep();
+    breachOverlay.classList.add('active');
+    document.body.classList.add('glitch-active');
+
+    // Change neon colors temporarily
+    document.documentElement.style.setProperty('--neon-magenta', '#00ff88');
+    document.documentElement.style.setProperty('--blood-red', '#ff6600');
+    document.documentElement.style.setProperty('--electric-crimson', '#ff0044');
+
+    const messages = [
+      'DECRYPTING FIREWALL...',
+      'BYPASSING IDS... 34%',
+      'INJECTING PAYLOAD... 67%',
+      'EXPLOITING CVE-2024-PSYOP... 89%',
+      'ROOT ACCESS GRANTED',
+      'MAINFRAME COMPROMISED — ALL SYSTEMS OWNED'
+    ];
+
+    let msgIdx = 0;
+    const msgInt = setInterval(() => {
+      if (msgIdx < messages.length) {
+        breachStatus.textContent = messages[msgIdx];
+        breachProgress.textContent = `PACKETS: ${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)} | THROUGHPUT: ${Math.floor(Math.random() * 1000 + 500)}Mbps`;
+        msgIdx++;
+      } else {
+        clearInterval(msgInt);
+        breachStatus.textContent = '◈ BREACH COMPLETE — SYSTEM: OWNED ◈';
+        breachStatus.style.color = '#ff00aa';
+        breachStatus.style.textShadow = '0 0 20px rgba(255,0,170,0.6)';
+        breachProgress.textContent = 'ALL FIREWALLS: NEUTRALIZED | BACKDOOR: INSTALLED';
+        document.body.classList.remove('glitch-active');
+      }
+    }, 600);
+  });
+
+  breachClose.addEventListener('click', () => {
+    breachOverlay.classList.remove('active');
+    // Reset neon colors
+    document.documentElement.style.setProperty('--neon-magenta', '#ff00aa');
+    document.documentElement.style.setProperty('--blood-red', '#d1002b');
+    document.documentElement.style.setProperty('--electric-crimson', '#ff003c');
+    document.body.classList.remove('glitch-active');
+    breachStatus.style.color = '';
+    breachStatus.style.textShadow = '';
+  });
+
+  // Deploy buttons
+  document.querySelectorAll('.deploy-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const unit = this.dataset.unit;
+      const origText = this.textContent;
+      this.textContent = '◈ DEPLOYING...';
+      this.style.borderColor = '#00ff88';
+      this.style.color = '#00ff88';
+      this.disabled = true;
+
+      setTimeout(() => {
+        this.textContent = '◈ UNIT DEPLOYED';
+        this.style.borderColor = '#00ff88';
+        this.style.color = '#00ff88';
+
+        // Show a small notification
+        const notif = document.createElement('div');
+        notif.style.cssText = `
+          position: fixed; bottom: 20px; right: 20px; z-index: 10000;
+          background: rgba(10,0,18,0.95); border: 1px solid #00ff88;
+          padding: 12px 18px; font-family: 'Share Tech Mono', monospace;
+          font-size: 0.6rem; color: #00ff88;
+          box-shadow: 0 0 20px rgba(0,255,136,0.2);
+          animation: notifIn 0.3s ease;
+        `;
+        notif.textContent = `◈ ${unit} DEPLOYED — GHOST PROTOCOL: ENGAGED`;
+        document.body.appendChild(notif);
+        setTimeout(() => {
+          notif.style.opacity = '0';
+          notif.style.transition = 'opacity 0.5s ease';
+          setTimeout(() => notif.remove(), 500);
+        }, 3000);
+
+        setTimeout(() => {
+          this.textContent = origText;
+          this.style.borderColor = '';
+          this.style.color = '';
+          this.disabled = false;
+        }, 2500);
+      }, 1200);
+    });
+  });
+
+  // Inject notification animation
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes notifIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  `;
+  document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>
